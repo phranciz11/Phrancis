@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flexi PayGo Limited</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial, sans-serif;}
+body{margin:0;background:#f2f6fb;}
+header{
+  background:linear-gradient(90deg,#0b2545,#133e7c);
+  color:white;padding:25px;text-align:center;
+}
+.container{max-width:1200px;margin:auto;padding:20px;}
+.card{
+  background:white;border-radius:14px;
+  padding:22px;margin-bottom:20px;
+  box-shadow:0 6px 15px rgba(0,0,0,.08);
+}
+.hidden{display:none;}
+input,select,button{
+  width:100%;padding:12px;margin:10px 0;
+}
+button{
+  background:#133e7c;color:white;
+  border:none;border-radius:8px;
+  cursor:pointer;font-size:15px;
+}
+.balance{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.amount{font-size:34px;color:#133e7c;}
+.actions{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+.action{
+  background:#f1f5fb;padding:18px;
+  border-radius:12px;text-align:center;
+  cursor:pointer;font-weight:bold;
+}
+.action:hover{background:#e3ecfb;}
+.note{color:red;font-size:14px;}
+.activity li{
+  list-style:none;padding:10px 0;
+  border-bottom:1px solid #eee;
+}
+.activity span{color:green;font-weight:bold;}
+.verify{
+  text-align:center;
+}
+.verify h3{margin-bottom:10px;}
+footer{text-align:center;padding:20px;color:#666;font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Flexi PayGo Limited</h1>
+<p>Secure International Digital Banking</p>
+</header>
+
+<div class="container">
+
+<!-- CREATE ACCOUNT -->
+<div class="card" id="create">
+<h2>Create Account</h2>
+<input placeholder="Full Name">
+<input placeholder="Email Address">
+<input type="password" placeholder="Password">
+<button onclick="openDashboard()">Create Account</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dashboard">
+<div class="balance">
+<div>
+<h2>Main Account</h2>
+<small>USD Account</small>
+</div>
+<div class="amount">$800.00</div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="card hidden" id="services">
+<h3>Bank Services</h3>
+<div class="actions">
+<div class="action" onclick="openTransfer()">Transfer</div>
+<div class="action" onclick="openWithdraw()">Withdraw</div>
+<div class="action" onclick="alert('Deposit Successful (Demo)')">Deposit</div>
+<div class="action" onclick="alert('Recharge Successful (Demo)')">Recharge</div>
+<div class="action" onclick="alert('Bills Paid Successfully (Demo)')">Pay Bills</div>
+</div>
+</div>
+
+<!-- LIVE ACTIVITY -->
+<div class="card hidden" id="activity">
+<h3>Recent Account Activities</h3>
+<ul class="activity">
+<li>• A user withdrew <span>$100</span></li>
+<li>• A user withdrew <span>$200</span></li>
+<li>• A user withdrew <span>$300</span></li>
+<li>• A user withdrew <span>$400</span></li>
+<li>• A user withdrew <span>$673</span></li>
+<li>• A user withdrew <span>$800</span></li>
+</ul>
+</div>
+
+<!-- TRANSFER DETAILS -->
+<div class="card hidden" id="transfer">
+<h3>International Transfer</h3>
+<input placeholder="Beneficiary Name">
+<input placeholder="Bank Name">
+<input placeholder="Account Number">
+<input placeholder="Amount ($)">
+<button onclick="goVerify('Transfer')">Continue</button>
+</div>
+
+<!-- WITHDRAW DETAILS -->
+<div class="card hidden" id="withdraw">
+<h3>Withdraw Funds</h3>
+<input placeholder="Amount ($)">
+<button onclick="goVerify('Withdrawal')">Continue</button>
+</div>
+
+<!-- CODE VERIFICATION PAGE -->
+<div class="card hidden verify" id="verify">
+<h3>Security Verification</h3>
+<p>Please enter a valid transaction code to proceed.</p>
+<input id="codeInput" placeholder="Enter Code">
+<button onclick="verifyCode()">Verify & Proceed</button>
+<p class="note" id="codeError"></p>
+</div>
+
+</div>
+
+<footer>
+© 2025 Flexi PayGo Limited • All Rights Reserved
+</footer>
+
+<script>
+const validCode = "FLEXI2025";
+let currentAction = "";
+
+function openDashboard(){
+  alert("Account Created Successfully");
+  show(["dashboard","services","activity"]);
+}
+
+function openTransfer(){ show(["transfer"]); currentAction="Transfer"; }
+function openWithdraw(){ show(["withdraw"]); currentAction="Withdrawal"; }
+
+function goVerify(action){
+  currentAction = action;
+  show(["verify"]);
+}
+
+function verifyCode(){
+  let code = document.getElementById("codeInput").value;
+  if(code === validCode){
+    alert(currentAction + " Successful (Demo)");
+    show(["dashboard","services","activity"]);
+    codeInput.value="";
+    codeError.innerText="";
+  }else{
+    codeError.innerText="Invalid code. Transaction blocked.";
+  }
+}
+
+function show(ids){
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hidden"));
+  ids.forEach(id=>document.getElementById(id).classList.remove("hidden"));
+}
+</script>
+
+</body>
+</html>
